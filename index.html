@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cloud2Systems provides AWS cloud solutions, IT infrastructure, CCTV, networking, servers and data centre services.">
+  <title>Cloud2Systems | IT Infrastructure & Cloud Solutions</title>
+
+  <style>
+    :root {
+      --green: #064e3b;
+      --dark: #032c23;
+      --gold: #e5b52f;
+      --light: #f5f8f5;
+      --text: #26352f;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: white;
+      padding: 17px 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 12px #00000012;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 29px;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -1.5px;
+    }
+
+    .logo .two {
+      color: var(--gold);
+      font-size: 42px;
+      vertical-align: -3px;
+      text-shadow: 1px 2px 1px #a17a17;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 25px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      color: #b58a16;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 85% 25%, #23745a 0, transparent 35%),
+        linear-gradient(120deg, var(--dark), var(--green));
+      color: white;
+      padding: 105px 0;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(42px, 7vw, 72px);
+      line-height: 1.15;
+      letter-spacing: -2px;
+    }
+
+    .hero h1 span {
+      color: var(--gold);
+      font-size: 1.25em;
+    }
+
+    .hero h2 {
+      font-size: 23px;
+      font-weight: 500;
+      margin: 20px 0 12px;
+    }
+
+    .hero p {
+      max-width: 690px;
+      margin: auto;
+      color: #e3eee8;
+      font-size: 17px;
+    }
+
+    .tagline {
+      color: var(--gold);
+      margin-top: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 28px;
+      background: var(--gold);
+      color: #172b20;
+      padding: 13px 27px;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: white;
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--green);
+      font-size: 34px;
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+      color: #64716b;
+    }
+
+    .about {
+      background: var(--light);
+      text-align: center;
+    }
+
+    .about p {
+      max-width: 850px;
+      margin: auto;
+      font-size: 17px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 23px;
+    }
+
+    .service {
+      background: white;
+      padding: 28px 24px;
+      border-radius: 10px;
+      border: 1px solid #e4ebe5;
+      box-shadow: 0 5px 20px #00000008;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px #00000012;
+    }
+
+    .service .icon {
+      font-size: 34px;
+    }
+
+    .service h3 {
+      color: var(--green);
+      margin: 12px 0 8px;
+      font-size: 19px;
+    }
+
+    .service p {
+      color: #66736d;
+      font-size: 14px;
+    }
+
+    .why {
+      background: var(--light);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      text-align: center;
+    }
+
+    .why-grid h3 {
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+
+    .contact {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+    }
+
+    .contact .section-title {
+      color: white;
+    }
+
+    .contact p {
+      color: #d5e5dc;
+      margin: 12px 0;
+    }
+
+    .email {
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    footer {
+      background: #021e18;
+      color: #cbd9d1;
+      text-align: center;
+      padding: 23px 10px;
+      font-size: 13px;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    @media (max-width: 760px) {
+      .nav-links {
+        gap: 12px;
+        font-size: 12px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav {
+        flex-direction: column;
+      }
+
+      .hero {
+        padding: 75px 0;
+      }
+
+      .services-grid,
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container">
+    <nav>
+      <a href="#home" class="logo">
+        Cloud<span class="two">2</span>Systems
+      </a>
+
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="container">
+      <h1>Cloud<span>2</span>Systems</h1>
+      <h2>IT Infrastructure & Cloud Solutions</h2>
+      <p>
+        Connecting businesses with reliable, secure and scalable
+        technology solutions. From IT infrastructure to cloud
+        transformation, we help your business move forward.
+      </p>
+      <div class="tagline">Connecting Today. Powering Tomorrow.</div>
+      <a class="btn" href="#contact">Contact Us</a>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title">About Cloud2Systems</h2>
+      <p class="section-intro">
+        Your technology and infrastructure solutions partner.
+      </p>
+      <p>
+        Cloud2Systems focuses on IT infrastructure, cloud computing,
+        enterprise networking, surveillance and server solutions.
+        We aim to help businesses build dependable IT environments
+        through practical technology, professional support and
+        forward-looking solutions.
+      </p>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="container">
+      <h2 class="section-title">Our Services</h2>
+      <p class="section-intro">
+        Complete IT infrastructure and cloud services for modern businesses.
+      </p>
+
+      <div class="services-grid">
+
+        <article class="service">
+          <div class="icon">☁️</div>
+          <h3>AWS & Cloud Solutions</h3>
+          <p>
+            AWS infrastructure, cloud migration, cloud configuration,
+            hybrid cloud and infrastructure optimisation.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="icon">📹</div>
+          <h3>CCTV & Surveillance</h3>
+          <p>
+            CCTV installation, IP cameras, remote monitoring,
+            surveillance systems and maintenance.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="icon">🌐</div>
+          <h3>Networking Solutions</h3>
+          <p>
+            LAN, WAN, Wi-Fi, structured cabling, firewall,
+            VPN and enterprise network solutions.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="icon">🖥️</div>
+          <h3>Servers & Infrastructure</h3>
+          <p>
+            Server installation, configuration, administration,
+            virtualisation and IT infrastructure support.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="icon">🏢</div>
+          <h3>Data Centre Solutions</h3>
+          <p>
+            Server racks, rack installation, structured cabling
+            and data centre infrastructure support.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="icon">🔐</div>
+          <h3>Security, Backup & DR</h3>
+          <p>
+            Infrastructure security, backup planning,
+            disaster recovery and business continuity solutions.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="why">
+    <div class="container">
+      <h2 class="section-title">Why Cloud2Systems?</h2>
+      <p class="section-intro">
+        Technology solutions built around business needs.
+      </p>
+
+      <div class="why-grid">
+        <div>
+          <h3>Integrated Solutions</h3>
+          <p>Cloud, networking and physical infrastructure under one roof.</p>
+        </div>
+        <div>
+          <h3>Security Focus</h3>
+          <p>Practical attention to reliability, security and data protection.</p>
+        </div>
+        <div>
+          <h3>Business Driven</h3>
+          <p>Scalable solutions designed around operational requirements.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Let's Connect</h2>
+      <p>
+        Looking for IT infrastructure or cloud solutions?
+        Get in touch with us.
+      </p>
+      <a class="email" href="mailto:info@cloud2systems.in">
+        info@cloud2systems.in
+      </a>
+      <br>
+      <a class="btn" href="mailto:info@cloud2systems.in">
+        Send an Enquiry
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>
+    © <span id="year"></span> <strong>Cloud2Systems</strong>.
+    All Rights Reserved.
+  </p>
+  <p>Connecting Today. Powering Tomorrow.</p>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
